@@ -7,10 +7,10 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from pathlib import Path
 from PIL import Image
 
 from db_connection import load_products
-
 st.set_page_config(
     page_title="SmartCart Analytics",
     page_icon="🛒",
@@ -190,7 +190,11 @@ margin-bottom:25px;
 # AMAZON LOGO (CENTER)
 # ==========================================================
 
-logo = Image.open("images/amazon_logo.png")
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+logo_path = BASE_DIR / "images" / "amazon_logo.png"
+
+logo = Image.open(logo_path)
 
 left, center, right = st.columns([1, 2, 1])
 
