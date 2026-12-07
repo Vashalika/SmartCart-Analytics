@@ -190,18 +190,42 @@ margin-bottom:25px;
 # AMAZON LOGO (CENTER)
 # ==========================================================
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+# ==========================================================
+# AMAZON LOGO IMAGE
+# ==========================================================
 
-logo_path = BASE_DIR / "images" / "amazon_logo.png"
+BASE_DIR = Path(__file__).resolve().parent
 
-logo = Image.open(logo_path)
+# Check both possible image locations
+possible_paths = [
+    BASE_DIR / "images" / "amazon_logo.png",
+    BASE_DIR.parent / "images" / "amazon_logo.png"
+]
 
-left, center, right = st.columns([1, 2, 1])
+logo_path = next(
+    (path for path in possible_paths if path.exists()),
+    None
+)
 
-with center:
-    st.image(logo, width=950)
+if logo_path is not None:
+
+    left, center, right = st.columns([1, 2, 1])
+
+    with center:
+        st.image(
+            str(logo_path),
+            width=950
+        )
+
+else:
+    st.error("Amazon Logo Image Not Found!")
+
+    st.write("Checked locations:")
+
+    for path in possible_paths:
+        st.write(str(path))
+
 st.markdown("---")
-
 # ==========================================================
 # SIDEBAR
 # ==========================================================
