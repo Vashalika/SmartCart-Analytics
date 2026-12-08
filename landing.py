@@ -1,5 +1,27 @@
 import streamlit as st
+from pathlib import Path
+def landing_page():
 
+    st.markdown("# 🛒 SmartCart Analytics")
+def landing_page():
+
+    # AMAZON LOGO
+    BASE_DIR = Path(__file__).resolve().parent
+
+    logo_path = BASE_DIR / "images" / "amazon_logo.png"
+
+    if logo_path.is_file():
+
+        left, center, right = st.columns([1, 2, 1])
+
+        with center:
+            st.image(str(logo_path), width=950)
+
+    else:
+        st.error("Amazon Logo Image Not Found!")
+        st.write("Image Path:", str(logo_path))
+
+    st.markdown("# 🛒 SmartCart Analytics")
 
 # =====================================================
 # PAGE SETTINGS
