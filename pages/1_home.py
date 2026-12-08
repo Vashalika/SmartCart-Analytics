@@ -189,25 +189,15 @@ margin-bottom:25px;
 # ==========================================================
 # AMAZON LOGO (CENTER)
 # ==========================================================
-
 # ==========================================================
 # AMAZON LOGO IMAGE
 # ==========================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# Check both possible image locations
-possible_paths = [
-    BASE_DIR / "images" / "amazon_logo.png",
-    BASE_DIR.parent / "images" / "amazon_logo.png"
-]
+logo_path = BASE_DIR / "images" / "amazon_logo.png"
 
-logo_path = next(
-    (path for path in possible_paths if path.exists()),
-    None
-)
-
-if logo_path is not None:
+if logo_path.exists():
 
     left, center, right = st.columns([1, 2, 1])
 
@@ -219,12 +209,7 @@ if logo_path is not None:
 
 else:
     st.error("Amazon Logo Image Not Found!")
-
-    st.write("Checked locations:")
-
-    for path in possible_paths:
-        st.write(str(path))
-
+    st.write("Image Path:", str(logo_path))
 st.markdown("---")
 # ==========================================================
 # SIDEBAR
