@@ -202,14 +202,11 @@ if logo_path.is_file():
     left, center, right = st.columns([1, 2, 1])
 
     with center:
-        st.image(
-            str(logo_path),
-            width=950
-        )
+        st.image(str(logo_path), width=950)
 
 else:
     st.error("Amazon Logo Image Not Found!")
-    st.write("Expected Image Location:", logo_path)
+    st.write("Image Path:", logo_path)
 st.markdown("---")
 # ==========================================================
 # SIDEBAR
