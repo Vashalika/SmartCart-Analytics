@@ -2,26 +2,32 @@ import streamlit as st
 from pathlib import Path
 def landing_page():
 
-    st.markdown("# 🛒 SmartCart Analytics")
-def landing_page():
+    st.markdown("### Amazon Logo Debug Check")
 
-    # AMAZON LOGO
     BASE_DIR = Path(__file__).resolve().parent
+    images_dir = BASE_DIR / "images"
+    logo_path = images_dir / "amazon_logo.png"
 
-    logo_path = BASE_DIR / "images" / "amazon_logo.png"
+    st.write("Project Location:", str(BASE_DIR))
+    st.write("Images Folder Exists:", images_dir.is_dir())
+    st.write("Logo File Exists:", logo_path.is_file())
+
+    if images_dir.is_dir():
+        st.write("Files inside Images Folder:")
+        st.write([file.name for file in images_dir.iterdir()])
 
     if logo_path.is_file():
-
-        left, center, right = st.columns([1, 2, 1])
-
-        with center:
-            st.image(str(logo_path), width=950)
+        st.image(str(logo_path), width=500)
+        st.success("Amazon Logo Loaded Successfully!")
 
     else:
-        st.error("Amazon Logo Image Not Found!")
-        st.write("Image Path:", str(logo_path))
+        st.error("Amazon Logo Not Found in Streamlit Cloud!")
 
     st.markdown("# 🛒 SmartCart Analytics")
+
+    st.markdown(
+        "## Amazon E-Commerce Product Insights Dashboard"
+    )
 
 # =====================================================
 # PAGE SETTINGS
